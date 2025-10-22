@@ -1,0 +1,9 @@
+from python_forestacion.patrones.observer.observable import Observable
+class EventoSensor(Observable):
+    def __init__(self, tipo: str):
+        super().__init__()
+        self.tipo = tipo
+        self.valor: float | None = None
+    def actualizar_valor(self, nuevo_valor: float):
+        self.valor = nuevo_valor
+        self.notificar(valor=nuevo_valor)
